@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Countryballs: Golden Hamster Quest</title>
+<style>
+  body {
+    background: #1e1e1e;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+  }
+  .arena {
+    margin: 20px auto;
+    width: 600px;
+    height: 300px;
+    border: 3px solid white;
+    position: relative;
+    background: #333;
+  }
+  .ball {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    position: absolute;
+    line-height: 80px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  #poland { background: white; color: red; left: 30px; top: 110px; }
+  #italy { background: green; color: white; left: 130px; top: 110px; }
+  #britain { background: blue; color: white; left: 230px; top: 110px; }
+  #russia { background: red; color: white; right: 30px; top: 110px; }
+
+  button {
+    margin: 5px;
+    padding: 10px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🐹 Countryballs: Golden Hamster Quest</h1>
+<p>Pokonaj RussianBall i zdobądź Złotego Chomika!</p>
+
+<div class="arena">
+  <div class="ball" id="poland">PolandBall</div>
+  <div class="ball" id="italy">ItalianBall</div>
+  <div class="ball" id="britain">BritishBall</div>
+  <div class="ball" id="russia">RussianBall</div>
+</div>
+
+<p id="info">HP RussianBall: <span id="enemyHP">100</span></p>
+<p>Twoja armia: <span id="army">0</span></p>
+
+<button onclick="pierog()">🇵🇱 Rzut pierogiem</button>
+<button onclick="summon()">🇮🇹 Przyzwij armię</button>
+<button onclick="tea()">🇬🇧 Herbatka</button>
+
+<p id="log"></p>
+
+<script>
+let enemyHP = 100;
+let army = 0;
+
+function update() {
+  document.getElementById("enemyHP").innerText = enemyHP;
+  document.getElementById("army").innerText = army;
+}
+
+function pierog() {
+  enemyHP -= 10;
+  log("PolandBall rzuca pierogiem! -10 HP");
+  check();
+}
+
+function summon() {
+  army += 5;
+  log("ItalianBall buduje armię! +5 jednostek");
+  update();
+}
+
+function tea() {
+  log("BritishBall rozdaje herbatkę ☕ Sojusznicy wzmocnieni!");
+}
+
+function check() {
+  update();
+  if (enemyHP <= 0) {
+    document.getElementById("log").innerHTML =
+      "🏆 WYGRAŁEŚ! Zdobyłeś ZŁOTEGO CHOMIKA 🐹";
+  }
+}
+
+function log(text) {
+  document.getElementById("log").innerText = text;
+}
+</script>
+
+</body>
+</html>
